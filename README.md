@@ -240,6 +240,8 @@ It exits 0 when nothing got slower, 1 when a function did, and 2 when it could n
 
 ## Cost, safety and privacy
 
+**How it works,** with diagrams: [docs/how-it-works.md](docs/how-it-works.md).
+
 **Cost.** On a host with 6 CPUs and four busy apps, v1.4.0 used about 2.3% of one CPU core in all: 1.3% in the collector and 1.0% in the kernel. v1.3.1 took 2.6% next to it, and 3.5% in a test earlier that day. The apps, each held to 0.75 CPU, served at most 1.3% fewer requests, no more than they vary by themselves. On the same computer with other work beside it, the same test took 9% of one core with v1.3.0, which costs the same, and the apps served 0 to 5% fewer requests. The last version that needed a Parca agent (v1.2.1) used 20% and 52%. How it was measured, and what to expect on your host: [overhead](docs/numbers.md#overhead). The collector times every wait in the kernel but reads the stack of only a few of them, about 2 a second on each CPU for each kind, so a busier app does not make it much more expensive. The probes that cost more (locks, file reads and writes, CPU queue) are off by default; with six of them on, Prioby used 11% of one core and the apps served 0 to 3% fewer requests (v1.3.0 with other work on the computer: 31%, and 6 to 20% fewer).
 
 **What it can access.** The collector runs without `--privileged`, with seven named capabilities, every other one dropped, and a read-only file system; [SECURITY.md](SECURITY.md) says what each is for. It sees every process on the host. It reads the Docker socket read-only for container names; remove that mount and containers show under the first 12 digits of their ID.

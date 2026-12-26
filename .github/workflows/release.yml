@@ -22,7 +22,7 @@ jobs:
   # Every job of a tag waits for this one: a tag whose pins or SDK versions were not bumped publishes nothing.
   # On a push to main it is skipped, and so is every job that needs it.
   versions:
-    if: github.ref_type == 'tag'
+    if: github.ref_type == 'tag' && github.repository == 'kalyanChowdary2000/prioby-profiler' # the other copy of the repository publishes nothing
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

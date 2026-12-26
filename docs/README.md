@@ -18,6 +18,7 @@
 
 **Use**
 
+- [How Prioby works](how-it-works.md): the parts, one call step by step, Bun, and the cost, with diagrams
 - [Understanding the numbers](numbers.md): what is exact, what is an estimate, what is not timed, what it costs
 - [Compare two deploys](compare.md): before and after per function, and a CI/CD gate with a pull request comment
 - [The page's HTTP API](api.md): every endpoint, pprof downloads, Prometheus metrics and an alert rule
