@@ -1,0 +1,35 @@
+# In the second copy of the repository: copies a release's images to that account's ghcr.io, byte for byte (same
+# digests), when its release is published, or by hand for an older one. Does nothing in the original.
+name: Mirror images
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to copy, e.g. v1.5.1
+        required: true
+
+permissions:
+  packages: write
+
+jobs:
+  mirror:
+    if: github.repository == 'kalyan-fireweave/prioby-profiler'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Copy the images
+        run: |
+          latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          for i in prioby prioby-ui; do
+            to=ghcr.io/$GITHUB_REPOSITORY_OWNER/$i
+            tags="-t $to:$TAG"
+            if [ "$TAG" = "$latest" ]; then tags="$tags -t $to:latest"; fi
+            docker buildx imagetools create $tags "ghcr.io/kalyanchowdary2000/$i:$TAG"
+          done
