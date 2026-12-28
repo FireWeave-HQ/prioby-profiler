@@ -47,6 +47,9 @@ spec:
       {{- end }}
     spec:
       serviceAccountName: prioby
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{ toJson . }}
+      {{- end }}
       hostPID: true
       {{- with .Values.nodeSelector }}
       nodeSelector: {{ toJson . }}

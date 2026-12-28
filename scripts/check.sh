@@ -37,7 +37,7 @@ manifests() { # the Kubernetes manifests and the Helm chart's output, against th
   docker run --rm -v "$PWD/deploy/helm:/h:ro" alpine/helm:3.19.0 lint /h/prioby || return 1
   t=$(mktemp) && docker run --rm -v "$PWD/deploy/helm:/h:ro" --entrypoint sh alpine/helm:3.19.0 -c '
     helm template prioby /h/prioby -n parca && # and with every optional secret
-    helm template prioby /h/prioby -n parca --set tokenSecret=s,caSecret=s,ui.loginSecret=s' > "$t" || { rm -f "$t"; return 1; }
+    helm template prioby /h/prioby -n parca --set tokenSecret=s,caSecret=s,ui.loginSecret=s,imagePullSecrets[0].name=s' > "$t" || { rm -f "$t"; return 1; }
   for try in 1 2 3; do # kubeconform waits without limit for a download that stalls: a minute for each try
     r=0
     docker run --rm --init -v "$PWD/deploy/kubernetes:/d:ro" -v "$t:/chart.yaml:ro" --entrypoint timeout \

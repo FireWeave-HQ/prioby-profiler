@@ -26,6 +26,9 @@ spec:
       labels: { app.kubernetes.io/name: prioby-ui }
     spec:
       automountServiceAccountToken: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{ toJson . }}
+      {{- end }}
       nodeSelector: { kubernetes.io/os: linux }
       containers:
         - name: ui
