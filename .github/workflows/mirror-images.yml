@@ -1,4 +1,4 @@
-# In the second copy of the repository: copies a release's images to that account's ghcr.io, byte for byte (same
+# In a copy of the repository: copies a release's images to that account's ghcr.io, byte for byte (same
 # digests), when its release is published, or by hand for an older one. Does nothing in the original.
 name: Mirror images
 
@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   mirror:
-    if: github.repository == 'kalyan-fireweave/prioby-profiler'
+    if: github.repository != 'kalyanChowdary2000/prioby-profiler'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -28,7 +28,7 @@ jobs:
         run: |
           latest=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
           for i in prioby prioby-ui; do
-            to=ghcr.io/$GITHUB_REPOSITORY_OWNER/$i
+            to=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$i # ghcr.io takes lowercase names only
             tags="-t $to:$TAG"
             if [ "$TAG" = "$latest" ]; then tags="$tags -t $to:latest"; fi
             docker buildx imagetools create $tags "ghcr.io/kalyanchowdary2000/$i:$TAG"
