@@ -11,6 +11,10 @@ image:
   tag: "" # default: the chart's appVersion
   pullPolicy: IfNotPresent
 
+# Pull secrets for both images, when their registry needs a login: [{ name: my-registry }]. The secrets must exist in the
+# release's namespace. Empty: none.
+imagePullSecrets: []
+
 # Collector flags after -server; add -lock, -fileio, -runq, -chan, -gc, -in, -off-cpu to turn those kinds on (they cost more:
 # docs/numbers.md#overhead); CPU per function is on (-cpu auto). -metrics :9464 is required: the pod's probes and the page read /status there.
 args: ["-fsync", "-net", "-metrics", ":9464"]

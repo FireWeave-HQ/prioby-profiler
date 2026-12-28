@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Helm chart: `imagePullSecrets`, for a registry that needs a login.
+
 ## v1.5.1 — 2026-12-27
 
 - Compare said that the collector needs an update until the first restart of an app was recorded, also with v1.5.0.
