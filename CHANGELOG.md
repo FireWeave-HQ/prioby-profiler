@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.5.2
+## Unreleased
 
 - Helm chart: `imagePullSecrets`, for a registry that needs a login.
 
